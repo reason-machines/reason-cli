@@ -1,6 +1,6 @@
 # Help output
 
-The `--help` pages of Reason CLI 0.2.833, generated from the published package. The [command reference](commands.md) explains them with examples.
+The `--help` pages of Reason CLI 0.2.835, generated from the published package. The [command reference](commands.md) explains them with examples.
 
 ## reason
 
@@ -262,7 +262,7 @@ Options:
   --proxy-ca-file PATH     With --proxy: the proxy's PEM CA bundle
   --user-chrome on|off     Your Sessions may use your own Chrome and its
                            signed-in profiles (macOS, through the Reason
-                           extension) (default: on)
+                           extension) (default: off)
   --local-logins on|off    Your Sessions run on the Claude Code, Codex and Grok
                            logins on this computer (off by default with an API
                            key). Reason gets each login's current access token,
@@ -571,7 +571,7 @@ Options:
   --proxy-ca-file PATH     With --proxy: the proxy's PEM CA bundle
   --user-chrome on|off     Your Sessions may use your own Chrome and its
                            signed-in profiles (macOS, through the Reason
-                           extension) (default: on)
+                           extension) (default: off)
   --local-logins on|off    Your Sessions run on the Claude Code, Codex and Grok
                            logins on this computer (off by default with an API
                            key). Reason gets each login's current access token,
