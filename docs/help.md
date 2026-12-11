@@ -1,6 +1,6 @@
 # Help output
 
-The `--help` pages of Reason CLI 0.2.871, generated from the published package. The [command reference](commands.md) explains them with examples.
+The `--help` pages of Reason CLI 0.2.874, generated from the published package. The [command reference](commands.md) explains them with examples.
 
 ## reason
 
@@ -106,6 +106,17 @@ Usage:
             [--json]
   reason session share-link SESSION_ID [--label TEXT] [--expires-in SECONDS]
             [--json] < url
+  reason session share SESSION_ID --name NAME
+            [--everyone | --with USER_ID[,USER_ID...] ] [--instructions]
+            [--environment] [--no-handoff] [--json]
+  reason session share SESSION_ID --sources [--json]
+  reason session diff SESSION_ID [--stat] [--patch] [--json]
+  reason session simulator devices|inspect SESSION_ID [--device NAME_OR_UDID]
+            [--json]
+  reason session simulator screenshot SESSION_ID [--device NAME_OR_UDID]
+            [--scale 1|2] [--output PATH] [--force] [--json]
+  reason session simulator logs SESSION_ID [--device NAME_OR_UDID] [--after N]
+            [--json]
 
 Commands:
   list                            Your sessions, newest first
@@ -121,6 +132,10 @@ Commands:
   download SESSION_ID [ATTACHMENT]
                                   Save one file, or all of them
   share-link SESSION_ID < url     Let the agent open a URL once
+  share SESSION_ID --name NAME    Make a new shared Reason from one of your own
+                                  Sessions
+  diff SESSION_ID                 What it changed in its workspace, as a patch
+  simulator READ SESSION_ID       Look at the iOS Simulator on its Mac
 
 Arguments:
   SESSION_ID  A session's id (reason session list shows them)
@@ -146,10 +161,31 @@ Options:
   --hard                        Stop at once, without the final snapshot
   --yes                         Cancel without asking
   --output PATH                 Where to save: a file, or a folder for all files
-                                (default: its own name in this folder)
+                                (default: its own name in this folder; a
+                                screenshot: simulator.jpg)
   --force                       Replace an existing file
   --label TEXT                  A name for the link
   --expires-in SECONDS          How long the link lasts, at most 86400
+  --name NAME                   The new Reason's name
+  --everyone                    Everyone in the workspace gets the new Reason
+  --with USER_ID,...            Invite these members instead (user ids); without
+                                it or --everyone the Reason stays yours alone
+  --instructions                Copy the source Reason's instructions
+  --environment                 Copy the source Reason's cloud environment
+  --no-handoff                  Start the new Reason fresh, without a summary of
+                                this Session
+  --sources                     Only list what a share can bring; change nothing
+  --stat                        List the changed files with lines added and
+                                deleted, not the patch
+  --patch                       Require the patch text (after the list, with
+                                --stat); fail when it cannot be read
+  --device NAME_OR_UDID         Which simulator (simulator devices lists them);
+                                without it the Mac picks the one this session
+                                last used
+  --scale 1|2                   screenshot: 1 is point size, 2 is twice that
+                                (default: 1)
+  --after N                     logs: only lines after this number (the `next`
+                                of an earlier read)
   --json                        Print JSON
   --output-format json          The same as --json
 
@@ -215,6 +251,35 @@ Notes:
   name, to --output (default: its own name in this folder), or every file into
   the --output folder when no ATTACHMENT is given. An existing file is kept
   unless --force is passed.
+
+  `share` never opens the Session itself: it makes a new Reason, shares that,
+  and starts a fresh Session there from a summary of this one (billed like any
+  turn). Only the person who started the Session shares it. Secrets, skills,
+  connections and memory notes are picked with reason call shareSessionAsReason;
+  --sources lists what can be picked.
+
+  `diff` prints what a session changed in its workspace as a git-style patch on
+  standard output (`reason session diff ID | git apply` in a checkout of the
+  same commit), read from what its turns recorded, never from its computer.
+  `--stat` prints one line per file instead: lines added, lines deleted and the
+  path, tab-separated, then a total. The patch text takes sessions:read, and
+  devices:use as well for a session on a connected computer; without that `diff`
+  prints the `--stat` list and says so, and `--patch` fails instead. A file
+  whose path names a credential (`.env`, a key file), or whose recorded text is
+  not confirmed masked, prints its counts on standard error and no patch. A diff
+  that was not recorded whole is said to be incomplete on standard error, and a
+  file its text was cut in prints no patch, and a session with nothing recorded
+  that owns a pull request prints that pull request's totals only.
+
+  `simulator` looks at the iOS Simulator on the Mac a session runs on (a Mac
+  connected with `reason connect`): `devices` lists its simulators, `screenshot`
+  saves the screen as a JPEG, `inspect` prints the accessibility tree, `logs`
+  prints the console of the app Reason launched. It reads only. Booting,
+  tapping, typing and the live picture stay in the app's Simulator panel, and
+  builds and launches stay the session's agent's. The Mac answers during a turn;
+  between turns it answers only while someone has the session's computer or
+  Simulator panel open in the app. An API key needs the opt-in `devices:use`
+  scope as well as `sessions:read`.
 
   `share-link` reads one https URL from standard input, so it never appears in
   shell history or the process list, and registers it with the session. The
