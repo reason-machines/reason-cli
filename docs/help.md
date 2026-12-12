@@ -1,6 +1,6 @@
 # Help output
 
-The `--help` pages of Reason CLI 0.2.877, generated from the published package. The [command reference](commands.md) explains them with examples.
+The `--help` pages of Reason CLI 0.2.879, generated from the published package. The [command reference](commands.md) explains them with examples.
 
 ## reason
 
@@ -536,15 +536,22 @@ Usage:
   reason desktop minimal
   reason desktop status [--json]
   reason desktop browser-use [--json]
+  reason desktop imessage [--probe-automation] [--json]
   reason desktop mentions --json
 
 Commands:
-  install          Install what a worker needs for a desktop, computer use and
-                   browser use
-  minimal          Keep this computer minimal: files, shell and terminal only
-  status           Which features a worker can serve, and each component's state
-  browser-use      macOS: whether browser use in your own Chrome is ready
-  mentions --json  What Sessions on this Mac can mention
+  install                         Install what a worker needs for a desktop,
+                                  computer use and browser use
+  minimal                         Keep this computer minimal: files, shell and
+                                  terminal only
+  status                          Which features a worker can serve, and each
+                                  component's state
+  browser-use                     macOS: whether browser use in your own Chrome
+                                  is ready
+  imessage [--probe-automation] [--json]
+                                  macOS: check iMessage Full Disk Access,
+                                  Messages Automation, and enabled accounts
+  mentions --json                 What Sessions on this Mac can mention
 
 Options:
   --permissions none|standard|all
